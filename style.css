@@ -34,6 +34,18 @@ h1 {
     margin-bottom: 2.5rem;
     font-variant-numeric: tabular-nums;
     letter-spacing: 0.2rem;
+    transition: color 0.3s ease;
+}
+
+/* 最后10秒红色闪烁 */
+.timer-display.warning {
+    color: #e74c3c;
+    animation: flash 1s ease-in-out infinite;
+}
+
+@keyframes flash {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.3; }
 }
 
 .controls {
@@ -52,29 +64,36 @@ h1 {
     transition: all 0.3s ease;
 }
 
-.btn-primary {
-    background: #667eea;
+.btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none !important;
+    box-shadow: none !important;
+}
+
+.btn-start {
+    background: #2ecc71;
     color: white;
 }
 
-.btn-primary:hover {
-    background: #5568d3;
+.btn-start:hover:not(:disabled) {
+    background: #27ae60;
     transform: translateY(-2px);
-    box-shadow: 0 8px 20px rgba(102, 126, 234, 0.4);
+    box-shadow: 0 8px 20px rgba(46, 204, 113, 0.4);
 }
 
-.btn-secondary {
-    background: #f0f0f0;
+.btn-reset {
+    background: #bdc3c7;
     color: #333;
 }
 
-.btn-secondary:hover {
-    background: #e0e0e0;
+.btn-reset:hover {
+    background: #aab0b5;
     transform: translateY(-2px);
     box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
 }
 
-.btn:active {
+.btn:active:not(:disabled) {
     transform: translateY(0);
 }
 
@@ -83,15 +102,15 @@ h1 {
         padding: 2rem 3rem;
         margin: 0 1rem;
     }
-    
+
     h1 {
         font-size: 1.8rem;
     }
-    
+
     .timer-display {
         font-size: 4rem;
     }
-    
+
     .btn {
         padding: 0.8rem 1.8rem;
         font-size: 1rem;
